@@ -20,22 +20,43 @@ When you drop this skill into Cursor, Claude will automatically follow these con
 
 ## Install the skill
 
-1. Clone or download this repo
-2. Copy the `confluence-space-manager/` folder into `~/.cursor/skills/`:
+### Cursor
+
+1. Clone this repo directly into your Cursor skills folder:
 
 ```bash
-cp -r confluence-space-manager ~/.cursor/skills/
+git clone https://github.com/anahogben/cursor-confluence-skill ~/.cursor/skills/confluence-space-manager
 ```
 
-3. Restart Cursor
+2. Restart Cursor
 
-That's it. Claude will now apply these conventions automatically when you ask it to work in Confluence.
+Claude will now apply these conventions automatically when you ask it to work in Confluence.
 
-## Set up the Atlassian MCP (if you haven't already)
+### Claude Code
 
-If you need to add the Atlassian MCP to Cursor first, see the [Cursor MCP setup guide](https://autodesk.atlassian.net/wiki/x/VzmoL) on Confluence.
+1. Clone this repo:
 
-Or follow these steps:
+```bash
+git clone https://github.com/anahogben/cursor-confluence-skill
+```
+
+2. Copy `CLAUDE.md` to your global Claude Code instructions:
+
+```bash
+cp cursor-confluence-skill/CLAUDE.md ~/.claude/CLAUDE.md
+```
+
+Or if you already have a `~/.claude/CLAUDE.md`, append the contents manually.
+
+3. Add the Atlassian MCP to Claude Code:
+
+```bash
+claude mcp add --transport http Atlassian-MCP-Server https://mcp.atlassian.com/v1/mcp
+```
+
+## Set up the Atlassian MCP in Cursor (if you haven't already)
+
+See the [Cursor MCP setup guide](https://autodesk.atlassian.net/wiki/x/VzmoL) on Confluence, or follow these steps:
 
 1. Open Cursor Settings (**Cmd+,** on Mac, **Ctrl+,** on Windows)
 2. Go to **Tools & MCP**
@@ -70,8 +91,9 @@ Claude will use the Atlassian MCP to look up the right space, find the right par
 
 ## Files
 
-| File | Purpose |
-|------|---------|
-| `SKILL.md` | Main skill instructions (what Cursor reads) |
-| `templates.md` | Page content templates referenced by the skill |
-| `README.md` | This file |
+| File | Use with | Purpose |
+|------|----------|---------|
+| `SKILL.md` | Cursor | Main skill instructions — Cursor reads this automatically from `~/.cursor/skills/` |
+| `CLAUDE.md` | Claude Code | Same conventions, self-contained with templates inline — copy to `~/.claude/CLAUDE.md` |
+| `templates.md` | Cursor | Page content templates referenced by `SKILL.md` |
+| `README.md` | — | This file |
